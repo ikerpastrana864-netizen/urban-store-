@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -22,100 +23,87 @@ body {
 header {
     background: #111;
     color: white;
-    padding: 22px 7%;
+    padding: 25px 7%;
+}
+
+.nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
 .logo {
     font-size: 27px;
-    font-weight: bold;
+    font-weight: 900;
     letter-spacing: 2px;
 }
 
-.logo span {
-    color: #999;
-}
-
-header p {
-    color: #ccc;
-    font-size: 14px;
+.cart-button {
+    background: white;
+    color: black;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
 }
 
 .hero {
-    background: linear-gradient(120deg, #111, #444);
+    background: #171717;
     color: white;
+    padding: 75px 7%;
     text-align: center;
-    padding: 85px 20px;
 }
 
 .hero h1 {
-    font-size: 48px;
+    font-size: clamp(35px, 7vw, 65px);
     margin-bottom: 15px;
-    letter-spacing: 2px;
 }
 
 .hero p {
-    color: #ddd;
+    color: #ccc;
     font-size: 17px;
 }
 
-.hero button {
-    margin-top: 25px;
-    background: white;
-    color: #111;
-    font-weight: bold;
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 45px 20px;
 }
 
-button {
-    border: none;
-    background: #111;
-    color: white;
-    padding: 13px 18px;
-    border-radius: 5px;
-    font-size: 14px;
-    cursor: pointer;
-    -webkit-appearance: none;
-    appearance: none;
-}
-
-button:hover {
-    opacity: .8;
-}
-
-.products {
-    padding: 50px 7%;
-}
-
-.products h2 {
-    text-align: center;
-    font-size: 30px;
-    margin-bottom: 30px;
-}
-
-.controls {
+.tools {
     display: flex;
-    justify-content: center;
     gap: 12px;
     margin-bottom: 35px;
     flex-wrap: wrap;
 }
 
-.controls input,
-.controls select {
-    padding: 13px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-size: 15px;
+.tools input,
+.tools select {
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
     background: white;
 }
 
-.controls input {
-    width: 260px;
+.tools input {
+    flex: 1;
+    min-width: 180px;
 }
 
-.grid {
+.tools select {
+    min-width: 160px;
+}
+
+.section-title {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.products {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
@@ -123,59 +111,116 @@ button:hover {
 
 .card {
     background: white;
-    border-radius: 9px;
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+    box-shadow: 0 5px 20px rgba(0,0,0,.07);
 }
 
-.card img {
+.photo {
+    width: 100%;
+    height: 290px;
+    background: #e5e5e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.photo img {
     display: block;
     width: 100%;
-    height: 280px;
+    height: 100%;
     object-fit: cover;
-    background: #e5e5e5;
 }
 
-.card-info {
-    padding: 20px;
-}
-
-.card-info h3 {
+.photo.sin-foto::after {
+    content: "URBAN STORE";
+    color: #777;
     font-size: 18px;
+    font-weight: bold;
+}
+
+.info {
+    padding: 22px;
+}
+
+.info h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.category {
+    color: #777;
+    font-size: 13px;
+    text-transform: uppercase;
     margin-bottom: 12px;
 }
 
 .price {
-    font-size: 20px;
+    font-size: 24px;
     font-weight: bold;
-    margin-bottom: 17px;
+    margin-bottom: 18px;
+}
+
+.add-button {
+    width: 100%;
+    padding: 14px;
+    background: #111;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-button:active {
+    background: #444;
 }
 
 .cart {
     background: white;
-    margin: 20px 7% 50px;
-    padding: 30px;
-    border-radius: 9px;
-    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 45px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.06);
 }
 
 .cart h2 {
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .cart-item {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    padding: 13px 0;
+    gap: 10px;
+    padding: 12px 0;
     border-bottom: 1px solid #eee;
+    align-items: center;
 }
 
-.cart-total {
-    font-size: 22px;
+.remove-button {
+    border: none;
+    background: #eee;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.total {
+    font-size: 23px;
     font-weight: bold;
-    margin: 22px 0;
+    margin-top: 20px;
+}
+
+.clear-button {
+    margin-top: 15px;
+    padding: 12px 18px;
+    background: #111;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
 }
 
 footer {
@@ -183,62 +228,52 @@ footer {
     color: white;
     text-align: center;
     padding: 30px 15px;
+    margin-top: 50px;
 }
 
-footer p {
-    color: #bbb;
-    font-size: 14px;
+.empty {
+    color: #777;
+    padding: 12px 0;
 }
 
-@media (max-width: 850px) {
-    .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 550px) {
-    header {
-        flex-direction: column;
-        gap: 10px;
-        text-align: center;
-    }
-
-    .hero {
-        padding: 65px 15px;
-    }
-
-    .hero h1 {
-        font-size: 34px;
-    }
-
+@media (max-width: 800px) {
     .products {
-        padding: 35px 5%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
     }
 
-    .grid {
-        grid-template-columns: 1fr;
+    .photo {
+        height: 230px;
     }
+}
 
-    .card img {
-        height: 300px;
-    }
-
-    .controls {
-        flex-direction: column;
-    }
-
-    .controls input,
-    .controls select {
-        width: 100%;
-    }
-
-    .cart {
-        margin: 20px 5% 35px;
+@media (max-width: 520px) {
+    header {
         padding: 20px;
     }
 
-    .cart-item {
-        flex-wrap: wrap;
+    .logo {
+        font-size: 22px;
+    }
+
+    .hero {
+        padding: 55px 20px;
+    }
+
+    main {
+        padding: 30px 14px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .photo {
+        height: 300px;
+    }
+
+    .info {
+        padding: 18px;
     }
 }
 </style>
@@ -247,27 +282,26 @@ footer p {
 <body>
 
 <header>
-    <div class="logo">URBAN <span>STORE</span></div>
-    <p>MODA URBANA</p>
+    <div class="nav">
+        <div class="logo">URBAN STORE.</div>
+        <button class="cart-button" onclick="goToCart()">
+            🛒 CARRITO (<span id="cart-count">0</span>)
+        </button>
+    </div>
 </header>
 
 <section class="hero">
-    <h1>VISTE A TU ESTILO</h1>
-    <p>Descubre nuestra colección de moda urbana.</p>
-    <button onclick="document.getElementById('tienda').scrollIntoView({behavior:'smooth'})">
-        EXPLORAR PRODUCTOS
-    </button>
+    <h1>VISTE TU ESTILO.</h1>
+    <p>Moda urbana. Personalidad única.</p>
 </section>
 
-<section class="products" id="tienda">
-
-    <h2>NUEVA COLECCIÓN</h2>
-
-    <div class="controls">
+<main>
+    <div class="tools">
         <input
             type="search"
             id="search"
             placeholder="Buscar productos..."
+            autocomplete="off"
         >
 
         <select id="category">
@@ -279,241 +313,215 @@ footer p {
         </select>
     </div>
 
-    <div class="grid" id="product-list"></div>
+    <h2 class="section-title">NUEVA COLECCIÓN</h2>
 
-</section>
+    <section class="products" id="product-list"></section>
 
-<section class="cart">
-
-    <h2>🛒 MI CARRITO</h2>
-
-    <div id="cart-items">
-        Tu carrito está vacío.
-    </div>
-
-    <div class="cart-total" id="total">
-        Total: $0 MXN
-    </div>
-
-    <button onclick="clearCart()">VACIAR CARRITO</button>
-
-</section>
+    <section class="cart" id="cart">
+        <h2>🛒 Tu carrito</h2>
+        <div id="cart-items">
+            <p class="empty">Tu carrito está vacío.</p>
+        </div>
+        <div class="total" id="total">Total: $0 MXN</div>
+        <button class="clear-button" onclick="clearCart()">
+            Vaciar carrito
+        </button>
+    </section>
+</main>
 
 <footer>
-    <div class="logo">URBAN <span>STORE</span></div>
-    <br>
-    <p>Moda urbana para todos.</p>
-    <br>
+    <h2>URBAN STORE.</h2>
+    <p>Moda urbana para todos los días.</p>
     <p>© 2026 URBAN STORE</p>
 </footer>
 
 <script>
+"use strict";
 
 const products = [
-
-{
-    name: "Playera Essential",
-    price: 399,
-    category: "playeras",
-    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?fm=jpg&w=900&q=85"
-},
-
-{
-    name: "Tenis Street",
-    price: 1299,
-    category: "tenis",
-    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?fm=jpg&w=900&q=85"
-},
-
-{
-    name: "Sudadera Urban",
-    price: 899,
-    category: "sudaderas",
-    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?fm=jpg&w=900&q=85"
-},
-
-{
-    name: "Gorra Classic",
-    price: 349,
-    category: "accesorios",
-    image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?fm=jpg&w=900&q=85"
-},
-
-{
-    name: "Playera Oversize",
-    price: 499,
-    category: "playeras",
-    image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?fm=jpg&w=900&q=85"
-},
-
-{
-    name: "Tenis Casual",
-    price: 1099,
-    category: "tenis",
-    image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?fm=jpg&w=900&q=85"
-}
-
+    {
+        id: 1,
+        name: "Playera Essential",
+        price: 399,
+        category: "playeras",
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700"
+    },
+    {
+        id: 2,
+        name: "Playera Street",
+        price: 449,
+        category: "playeras",
+        image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=700"
+    },
+    {
+        id: 3,
+        name: "Tenis Street",
+        price: 1299,
+        category: "tenis",
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700"
+    },
+    {
+        id: 4,
+        name: "Tenis Classic",
+        price: 1499,
+        category: "tenis",
+        image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=700"
+    },
+    {
+        id: 5,
+        name: "Sudadera Urban",
+        price: 899,
+        category: "sudaderas",
+        image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=700"
+    },
+    {
+        id: 6,
+        name: "Gorra Classic",
+        price: 349,
+        category: "accesorios",
+        image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=700"
+    }
 ];
 
 let cart = [];
 
+const productList = document.getElementById("product-list");
+const searchInput = document.getElementById("search");
+const categorySelect = document.getElementById("category");
+
+function money(value) {
+    return "$" + value.toLocaleString("es-MX") + " MXN";
+}
+
 function showProducts() {
-
-    const list = document.getElementById("product-list");
-
-    const search = document
-        .getElementById("search")
-        .value
-        .toLowerCase();
-
-    const category = document
-        .getElementById("category")
-        .value;
-
-    list.innerHTML = "";
+    const search = searchInput.value.toLowerCase().trim();
+    const category = categorySelect.value;
 
     const filtered = products.filter(product => {
+        const matchesSearch = product.name.toLowerCase().includes(search);
+        const matchesCategory =
+            category === "todos" || product.category === category;
 
-        return product.name.toLowerCase().includes(search) &&
-        (category === "todos" || product.category === category);
-
+        return matchesSearch && matchesCategory;
     });
 
+    productList.innerHTML = "";
+
     if (filtered.length === 0) {
-        list.innerHTML = "<p>No encontramos productos.</p>";
+        productList.innerHTML =
+            '<p class="empty">No encontramos productos.</p>';
         return;
     }
 
-    filtered.forEach((product) => {
-
-        const index = products.indexOf(product);
-
+    filtered.forEach(product => {
         const card = document.createElement("article");
         card.className = "card";
 
-        const img = document.createElement("img");
+        const photo = document.createElement("div");
+        photo.className = "photo";
 
+        const img = document.createElement("img");
         img.src = product.image;
         img.alt = product.name;
-        img.width = 900;
-        img.height = 900;
         img.loading = "eager";
-        img.referrerPolicy = "no-referrer";
-
         img.onerror = function() {
-            this.onerror = null;
-            this.src = "https://placehold.co/600x400/eeeeee/222222?text=URBAN+STORE";
+            this.remove();
+            photo.classList.add("sin-foto");
         };
 
+        photo.appendChild(img);
+
         const info = document.createElement("div");
-        info.className = "card-info";
+        info.className = "info";
 
         const name = document.createElement("h3");
         name.textContent = product.name;
 
+        const categoryText = document.createElement("p");
+        categoryText.className = "category";
+        categoryText.textContent = product.category;
+
         const price = document.createElement("p");
         price.className = "price";
-        price.textContent =
-            "$" + product.price.toLocaleString("es-MX") + " MXN";
+        price.textContent = money(product.price);
 
         const button = document.createElement("button");
+        button.className = "add-button";
         button.textContent = "AGREGAR AL CARRITO";
+        button.addEventListener("click", () => addToCart(product.id));
 
-        button.addEventListener("click", function() {
-            addToCart(index);
-        });
-
-        info.appendChild(name);
-        info.appendChild(price);
-        info.appendChild(button);
-
-        card.appendChild(img);
-        card.appendChild(info);
-
-        list.appendChild(card);
-
+        info.append(name, categoryText, price, button);
+        card.append(photo, info);
+        productList.appendChild(card);
     });
-
 }
 
-function addToCart(index) {
+function addToCart(id) {
+    const product = products.find(item => item.id === id);
 
-    cart.push(products[index]);
+    if (product) {
+        cart.push(product);
+        showCart();
+    }
+}
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
     showCart();
+}
 
+function clearCart() {
+    cart = [];
+    showCart();
 }
 
 function showCart() {
+    const cartItems = document.getElementById("cart-items");
+    const totalElement = document.getElementById("total");
+    const countElement = document.getElementById("cart-count");
 
-    const items = document.getElementById("cart-items");
-    const total = document.getElementById("total");
-
-    items.innerHTML = "";
-
-    let sum = 0;
+    cartItems.innerHTML = "";
 
     if (cart.length === 0) {
-        items.textContent = "Tu carrito está vacío.";
+        cartItems.innerHTML =
+            '<p class="empty">Tu carrito está vacío.</p>';
     }
 
-    cart.forEach((product, index) => {
+    let total = 0;
 
-        sum += product.price;
+    cart.forEach((product, index) => {
+        total += product.price;
 
         const row = document.createElement("div");
         row.className = "cart-item";
 
-        const text = document.createElement("span");
+        const name = document.createElement("span");
+        name.textContent = product.name + " — " + money(product.price);
 
-        text.textContent =
-            product.name + " - $" +
-            product.price.toLocaleString("es-MX") + " MXN";
+        const remove = document.createElement("button");
+        remove.className = "remove-button";
+        remove.textContent = "Eliminar";
+        remove.addEventListener("click", () => removeFromCart(index));
 
-        const button = document.createElement("button");
-
-        button.textContent = "ELIMINAR";
-
-        button.addEventListener("click", function() {
-            removeFromCart(index);
-        });
-
-        row.appendChild(text);
-        row.appendChild(button);
-
-        items.appendChild(row);
-
+        row.append(name, remove);
+        cartItems.appendChild(row);
     });
 
-    total.textContent =
-        "Total: $" + sum.toLocaleString("es-MX") + " MXN";
-
+    totalElement.textContent = "Total: " + money(total);
+    countElement.textContent = cart.length;
 }
 
-function removeFromCart(index) {
-
-    cart.splice(index, 1);
-    showCart();
-
+function goToCart() {
+    document.getElementById("cart").scrollIntoView({
+        behavior: "smooth"
+    });
 }
 
-function clearCart() {
-
-    cart = [];
-    showCart();
-
-}
-
-document
-    .getElementById("search")
-    .addEventListener("input", showProducts);
-
-document
-    .getElementById("category")
-    .addEventListener("change", showProducts);
+searchInput.addEventListener("input", showProducts);
+categorySelect.addEventListener("change", showProducts);
 
 showProducts();
 showCart();
-
 </script>
 
 </body>

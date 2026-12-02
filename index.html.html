@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>URBAN STORE | Moda urbana</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f5f5;
+    color: #171717;
+}
+
+header {
+    background: #111;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #999;
+}
+
+header p {
+    color: #ccc;
+    font-size: 14px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #111, #444);
+    color: white;
+    text-align: center;
+    padding: 85px 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.hero p {
+    color: #ddd;
+    font-size: 17px;
+}
+
+.hero button {
+    margin-top: 25px;
+    background: white;
+    color: #111;
+    font-weight: bold;
+}
+
+button {
+    border: none;
+    background: #111;
+    color: white;
+    padding: 13px 18px;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+button:hover {
+    opacity: .8;
+}
+
+.products {
+    padding: 50px 7%;
+}
+
+.products h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+}
+
+.controls input,
+.controls select {
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+    background: white;
+}
+
+.controls input {
+    width: 260px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 9px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    background: #e5e5e5;
+}
+
+.card-info {
+    padding: 20px;
+}
+
+.card-info h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 17px;
+}
+
+.cart {
+    background: white;
+    margin: 20px 7% 50px;
+    padding: 30px;
+    border-radius: 9px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+.cart h2 {
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-total {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 22px 0;
+}
+
+footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer p {
+    color: #bbb;
+    font-size: 14px;
+}
+
+@media (max-width: 850px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .hero {
+        padding: 65px 15px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .products {
+        padding: 35px 5%;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card img {
+        height: 300px;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    .controls input,
+    .controls select {
+        width: 100%;
+    }
+
+    .cart {
+        margin: 20px 5% 35px;
+        padding: 20px;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">URBAN <span>STORE</span></div>
+    <p>MODA URBANA</p>
+</header>
+
+<section class="hero">
+    <h1>VISTE A TU ESTILO</h1>
+    <p>Descubre nuestra colección de moda urbana.</p>
+    <button onclick="document.getElementById('tienda').scrollIntoView({behavior:'smooth'})">
+        EXPLORAR PRODUCTOS
+    </button>
+</section>
+
+<section class="products" id="tienda">
+
+    <h2>NUEVA COLECCIÓN</h2>
+
+    <div class="controls">
+        <input
+            type="search"
+            id="search"
+            placeholder="Buscar productos..."
+        >
+
+        <select id="category">
+            <option value="todos">Todas las categorías</option>
+            <option value="playeras">Playeras</option>
+            <option value="tenis">Tenis</option>
+            <option value="sudaderas">Sudaderas</option>
+            <option value="accesorios">Accesorios</option>
+        </select>
+    </div>
+
+    <div class="grid" id="product-list"></div>
+
+</section>
+
+<section class="cart">
+
+    <h2>🛒 MI CARRITO</h2>
+
+    <div id="cart-items">
+        Tu carrito está vacío.
+    </div>
+
+    <div class="cart-total" id="total">
+        Total: $0 MXN
+    </div>
+
+    <button onclick="clearCart()">VACIAR CARRITO</button>
+
+</section>
+
+<footer>
+    <div class="logo">URBAN <span>STORE</span></div>
+    <br>
+    <p>Moda urbana para todos.</p>
+    <br>
+    <p>© 2026 URBAN STORE</p>
+</footer>
+
+<script>
+
+const products = [
+
+{
+    name: "Playera Essential",
+    price: 399,
+    category: "playeras",
+    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?fm=jpg&w=900&q=85"
+},
+
+{
+    name: "Tenis Street",
+    price: 1299,
+    category: "tenis",
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?fm=jpg&w=900&q=85"
+},
+
+{
+    name: "Sudadera Urban",
+    price: 899,
+    category: "sudaderas",
+    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?fm=jpg&w=900&q=85"
+},
+
+{
+    name: "Gorra Classic",
+    price: 349,
+    category: "accesorios",
+    image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?fm=jpg&w=900&q=85"
+},
+
+{
+    name: "Playera Oversize",
+    price: 499,
+    category: "playeras",
+    image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?fm=jpg&w=900&q=85"
+},
+
+{
+    name: "Tenis Casual",
+    price: 1099,
+    category: "tenis",
+    image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?fm=jpg&w=900&q=85"
+}
+
+];
+
+let cart = [];
+
+function showProducts() {
+
+    const list = document.getElementById("product-list");
+
+    const search = document
+        .getElementById("search")
+        .value
+        .toLowerCase();
+
+    const category = document
+        .getElementById("category")
+        .value;
+
+    list.innerHTML = "";
+
+    const filtered = products.filter(product => {
+
+        return product.name.toLowerCase().includes(search) &&
+        (category === "todos" || product.category === category);
+
+    });
+
+    if (filtered.length === 0) {
+        list.innerHTML = "<p>No encontramos productos.</p>";
+        return;
+    }
+
+    filtered.forEach((product) => {
+
+        const index = products.indexOf(product);
+
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const img = document.createElement("img");
+
+        img.src = product.image;
+        img.alt = product.name;
+        img.width = 900;
+        img.height = 900;
+        img.loading = "eager";
+        img.referrerPolicy = "no-referrer";
+
+        img.onerror = function() {
+            this.onerror = null;
+            this.src = "https://placehold.co/600x400/eeeeee/222222?text=URBAN+STORE";
+        };
+
+        const info = document.createElement("div");
+        info.className = "card-info";
+
+        const name = document.createElement("h3");
+        name.textContent = product.name;
+
+        const price = document.createElement("p");
+        price.className = "price";
+        price.textContent =
+            "$" + product.price.toLocaleString("es-MX") + " MXN";
+
+        const button = document.createElement("button");
+        button.textContent = "AGREGAR AL CARRITO";
+
+        button.addEventListener("click", function() {
+            addToCart(index);
+        });
+
+        info.appendChild(name);
+        info.appendChild(price);
+        info.appendChild(button);
+
+        card.appendChild(img);
+        card.appendChild(info);
+
+        list.appendChild(card);
+
+    });
+
+}
+
+function addToCart(index) {
+
+    cart.push(products[index]);
+    showCart();
+
+}
+
+function showCart() {
+
+    const items = document.getElementById("cart-items");
+    const total = document.getElementById("total");
+
+    items.innerHTML = "";
+
+    let sum = 0;
+
+    if (cart.length === 0) {
+        items.textContent = "Tu carrito está vacío.";
+    }
+
+    cart.forEach((product, index) => {
+
+        sum += product.price;
+
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        const text = document.createElement("span");
+
+        text.textContent =
+            product.name + " - $" +
+            product.price.toLocaleString("es-MX") + " MXN";
+
+        const button = document.createElement("button");
+
+        button.textContent = "ELIMINAR";
+
+        button.addEventListener("click", function() {
+            removeFromCart(index);
+        });
+
+        row.appendChild(text);
+        row.appendChild(button);
+
+        items.appendChild(row);
+
+    });
+
+    total.textContent =
+        "Total: $" + sum.toLocaleString("es-MX") + " MXN";
+
+}
+
+function removeFromCart(index) {
+
+    cart.splice(index, 1);
+    showCart();
+
+}
+
+function clearCart() {
+
+    cart = [];
+    showCart();
+
+}
+
+document
+    .getElementById("search")
+    .addEventListener("input", showProducts);
+
+document
+    .getElementById("category")
+    .addEventListener("change", showProducts);
+
+showProducts();
+showCart();
+
+</script>
+
+</body>
+</html>
